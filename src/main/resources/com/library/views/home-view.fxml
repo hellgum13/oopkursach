@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="main.java.com.library.controllers.HomeController"
+      styleClass="welcome-card" alignment="CENTER" spacing="20">
+
+    <padding>
+        <Insets top="60" right="40" bottom="60" left="40"/>
+    </padding>
+
+    <Label text="🏛 Библиотечная система"
+           style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <Label text="Профессиональная система управления библиотекой"
+           style="-fx-font-size: 18px; -fx-text-fill: #7f8c8d;"/>
+
+    <Separator prefWidth="400"/>
+
+    <HBox spacing="40" alignment="CENTER">
+        <!-- Карточка КНИГИ -->
+        <VBox spacing="15" alignment="CENTER" styleClass="feature-card">
+            <Label text="📚" style="-fx-font-size: 64px;"/>
+            <Label text="Книги" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Label text="Управление каталогом"
+                   style="-fx-font-size: 14px; -fx-text-fill: #666; -fx-text-alignment: center;"/>
+            <Button text="Перейти к книгам" onAction="#showBookManagement"
+                    styleClass="button-primary" prefWidth="150"/>
+        </VBox>
+
+        <!-- Карточка ЧИТАТЕЛИ -->
+        <VBox spacing="15" alignment="CENTER" styleClass="feature-card">
+            <Label text="👥" style="-fx-font-size: 64px;"/>
+            <Label text="Читатели" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Label text="Учет читателей"
+                   style="-fx-font-size: 14px; -fx-text-fill: #666; -fx-text-alignment: center;"/>
+            <Button text="Перейти к читателям" onAction="#showMemberManagement"
+                    styleClass="button-primary" prefWidth="150"/>
+        </VBox>
+
+        <!-- Карточка ВЫДАЧИ -->
+        <VBox spacing="15" alignment="CENTER" styleClass="feature-card">
+            <Label text="📖" style="-fx-font-size: 64px;"/>
+            <Label text="Выдачи" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Label text="Выдача и возврат"
+                   style="-fx-font-size: 14px; -fx-text-fill: #666; -fx-text-alignment: center;"/>
+            <Button text="Перейти к выдачам" onAction="#showLoanManagement"
+                    styleClass="button-primary" prefWidth="150"/>
+        </VBox>
+    </HBox>
+
+    <Label text="Используйте меню навигации выше для перехода в разделы"
+           style="-fx-font-size: 14px; -fx-text-fill: #95a5a6; -fx-font-style: italic;"/>
+
+</VBox>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="main.java.com.library.controllers.MemberController"
+      spacing="10">
+
+    <padding>
+        <Insets topRightBottomLeft="10"/>
+    </padding>
+
+    <!-- Панель поиска -->
+    <HBox spacing="10">
+        <Label text="Поиск читателя:"/>
+        <TextField fx:id="searchField" promptText="Имя или email" prefWidth="220"/>
+        <Button text="Найти" onAction="#searchMembers" prefWidth="90"/>
+        <Button text="Показать всех" onAction="#loadMembers" prefWidth="140"/>
+        <Button text="Статистика" onAction="#showStatistics" prefWidth="110"/>
+    </HBox>
+
+    <!-- Панель добавления/редактирования читателя -->
+    <VBox spacing="5">
+        <Label text="Данные читателя:" style="-fx-font-weight: bold;"/>
+
+        <GridPane hgap="10" vgap="5">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="100"/>
+                <ColumnConstraints prefWidth="250"/>
+            </columnConstraints>
+
+            <!-- Имя -->
+            <Label text="Имя:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="nameField" promptText="Имя" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <!-- Фамилия -->
+            <Label text="Фамилия:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="lastNameField" promptText="Фамилия" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <!-- Email -->
+            <Label text="Email:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="emailField" promptText="email@example.com" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <!-- Телефон -->
+            <Label text="Телефон:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <TextField fx:id="phoneField" promptText="+7..." GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <!-- Тип -->
+            <Label text="Тип:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <ChoiceBox fx:id="typeChoiceBox" prefWidth="250" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        </GridPane>
+    </VBox>
+
+    <!-- Кнопки управления (верхний ряд) -->
+    <HBox spacing="10">
+        <Button text="Добавить" onAction="#addMember" fx:id="addButton"
+                style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;"
+                prefWidth="100" prefHeight="35"/>
+        <Button text="Обновить" onAction="#updateMember" fx:id="updateButton" visible="false"
+                style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold;"
+                prefWidth="100" prefHeight="35"/>
+    </HBox>
+
+    <!-- Кнопки действий с выбранным читателем (нижний ряд) -->
+    <HBox spacing="10">
+        <Label text="Действия с выбранным:" style="-fx-font-weight: bold;"/>
+        <Button text="Редактировать" onAction="#editMember" fx:id="editButton"
+                style="-fx-font-weight: bold;" prefWidth="140"/>
+        <Button text="Удалить" onAction="#deleteMember"
+                style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-font-weight: bold;"
+                prefWidth="100"/>
+        <Button text="Деактивировать" onAction="#deactivateMember" fx:id="deactivateButton"
+                style="-fx-font-weight: bold;" prefWidth="150"/>
+        <Button text="Активировать" onAction="#activateMember" fx:id="activateButton" visible="false"
+                style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;"
+                prefWidth="130"/>
+    </HBox>
+
+    <!-- Таблица читателей -->
+    <TableView fx:id="membersTable" prefHeight="300">
+        <columns>
+            <TableColumn text="ID" prefWidth="50"/>
+            <TableColumn text="Имя" prefWidth="100"/>
+            <TableColumn text="Фамилия" prefWidth="120"/>
+            <TableColumn text="Email" prefWidth="180"/>
+            <TableColumn text="Тип" prefWidth="100"/>
+            <TableColumn text="Телефон" prefWidth="120"/>
+            <TableColumn text="Статус" prefWidth="80"/>
+        </columns>
+    </TableView>
+
+</VBox>

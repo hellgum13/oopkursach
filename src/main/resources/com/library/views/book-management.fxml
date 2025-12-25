@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="main.java.com.library.controllers.BookController"
+      spacing="10"
+      prefHeight="700">
+
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <!-- Панель поиска -->
+    <HBox spacing="10">
+        <Label text="Поиск:"/>
+        <TextField fx:id="searchField" promptText="Название, автор или жанр" prefWidth="250"/>
+        <Button text="Найти" onAction="#searchBooks" prefWidth="80"/>
+        <Button text="Показать все" onAction="#loadBooks" prefWidth="120"/>
+        <Button text="Статистика" onAction="#showStatistics" prefWidth="110"/>
+        <Button text="📈 Прогноз" onAction="#showRegressionAnalysis"
+                prefWidth="120"
+                style="-fx-background-color: #9C27B0; -fx-text-fill: white; -fx-font-weight: bold;">
+            <tooltip>
+                <Tooltip text="Линейный регрессионный анализ спроса"/>
+            </tooltip>
+        </Button>
+    </HBox>
+
+    <!-- Фильтр по жанру -->
+    <HBox spacing="10">
+        <Label text="Фильтр по жанру:"/>
+        <ComboBox fx:id="genreFilterComboBox" promptText="Все жанры" prefWidth="180"/>
+        <Button text="Применить" onAction="#filterByGenre" prefWidth="110"/>
+        <Button text="Сбросить" onAction="#loadBooks" prefWidth="110"/>
+    </HBox>
+
+    <!-- Панель добавления/редактирования книги -->
+    <VBox spacing="5">
+        <Label text="Данные книги:" style="-fx-font-weight: bold;"/>
+
+        <GridPane hgap="10" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="80"/>
+                <ColumnConstraints prefWidth="200"/>
+                <ColumnConstraints prefWidth="80"/>
+                <ColumnConstraints prefWidth="200"/>
+            </columnConstraints>
+
+            <!-- Название -->
+            <Label text="Название:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="titleField" promptText="Название книги" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <!-- Автор -->
+            <Label text="Автор:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <TextField fx:id="authorField" promptText="Автор" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+            <!-- Жанр -->
+            <Label text="Жанр:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="genreField" promptText="Например: Роман" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <!-- Год -->
+            <Label text="Год:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <TextField fx:id="yearField" promptText="2024" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+            <!-- Количество -->
+            <Label text="Количество:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="copiesField" promptText="1" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        </GridPane>
+    </VBox>
+
+    <!-- Кнопки управления -->
+    <HBox spacing="10">
+        <Button text="Добавить" onAction="#addBook" fx:id="addButton"
+                style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;"
+                prefWidth="100" prefHeight="35"/>
+        <Button text="Обновить" onAction="#updateBook" fx:id="updateButton" visible="false"
+                style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold;"
+                prefWidth="100" prefHeight="35"/>
+        <Button text="Редактировать" onAction="#editBook" fx:id="editButton"
+                style="-fx-font-weight: bold;" prefWidth="160" prefHeight="35"/>
+        <Button text="Удалить" onAction="#deleteBook"
+                style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-font-weight: bold;"
+                prefWidth="100" prefHeight="35"/>
+    </HBox>
+
+    <!-- ТАБЛИЦА КНИГ С ПРОКРУТКОЙ И УВЕЛИЧЕННОЙ ВЫСОТОЙ -->
+    <ScrollPane fitToWidth="true" prefHeight="350" VBox.vgrow="ALWAYS">
+        <TableView fx:id="booksTable" prefHeight="400">
+            <columns>
+                <TableColumn text="ID" prefWidth="50"/>
+                <TableColumn text="Название" prefWidth="250"/>
+                <TableColumn text="Автор" prefWidth="180"/>
+                <TableColumn text="Жанр" prefWidth="120"/>
+                <TableColumn text="Год" prefWidth="80"/>
+                <TableColumn text="Доступно" prefWidth="80"/>
+                <TableColumn text="Всего" prefWidth="80"/>
+            </columns>
+        </TableView>
+    </ScrollPane>
+
+</VBox>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="main.java.com.library.controllers.MainController"
+            styleClass="main-container"
+            prefWidth="1200" prefHeight="800">
+
+    <top>
+        <VBox spacing="0">
+            <!-- Шапка приложения -->
+            <HBox styleClass="app-header" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets top="15" right="20" bottom="15" left="20"/>
+                </padding>
+
+                <Label text="📚 Библиотечная система"
+                       style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label text="Администратор" style="-fx-text-fill: #666; -fx-font-size: 14px;"/>
+            </HBox>
+
+            <!-- Навигационная панель -->
+            <HBox styleClass="nav-panel" spacing="0">
+                <Button text="🏠 Главная" onAction="#showHomeTab" styleClass="nav-button"/>
+                <Button text="📚 Книги" onAction="#showBookManagement" styleClass="nav-button"/>
+                <Button text="👥 Читатели" onAction="#showMemberManagement" styleClass="nav-button"/>
+                <Button text="📖 Выдачи" onAction="#showLoanManagement" styleClass="nav-button"/>
+                <Region HBox.hgrow="ALWAYS"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <!-- Контейнер для контента -->
+        <StackPane fx:id="contentPane">
+            <!-- Содержимое будет загружаться динамически -->
+        </StackPane>
+    </center>
+
+    <bottom>
+        <HBox styleClass="status-bar">
+            <Label fx:id="statusLabel" text="✅ Система готова к работе"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Библиотечная система v1.0 • © 2025"/>
+            <Label text="👤 Администратор" style="-fx-padding: 0 0 0 10; -fx-text-fill: #666;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

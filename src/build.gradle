@@ -1,0 +1,45 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'org.openjfx.javafxplugin' version '0.0.13'
+}
+
+group 'com.main.java.com.library'
+version '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+javafx {
+    version = "17"
+    modules = ['javafx.controls', 'javafx.fxml']
+}
+
+dependencies {
+    // PostgreSQL драйвер
+    implementation 'org.postgresql:postgresql:42.7.7'
+
+    // Пул соединений для PostgreSQL (обязательно!)
+    implementation 'com.zaxxer:HikariCP:5.0.1'
+
+    // Для работы с датами (из вашей лабы 5.2)
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
+
+    // Логирование (опционально, но полезно для отладки)
+    implementation 'org.slf4j:slf4j-api:2.0.7'
+    implementation 'ch.qos.logback:logback-classic:1.4.8'
+}
+
+mainClassName = 'main.java.com.main.java.com.library.Main'
+
+compileJava {
+    options.encoding = 'UTF-8'
+}
+
+run {
+    jvmArgs = [
+            '--module-path', classpath.asPath,
+            '--add-modules', 'javafx.controls,javafx.fxml'
+    ]
+}

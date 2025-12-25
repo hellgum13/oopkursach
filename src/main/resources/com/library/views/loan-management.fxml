@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="main.java.com.library.controllers.LoanController"
+      spacing="10">
+
+    <padding>
+        <Insets topRightBottomLeft="10"/>
+    </padding>
+
+    <!-- Панель фильтров -->
+    <HBox spacing="10">
+        <Button text="Все выдачи" onAction="#showAllLoans"/>
+        <!-- УБРАЛИ эту кнопку: <Button text="Только активные" onAction="#loadData"/> -->
+        <Button text="Просроченные" onAction="#showOverdueLoans"/>
+        <Button text="Отчет" onAction="#generateReport"/>
+    </HBox>
+
+    <!-- Панель выдачи книги -->
+    <HBox spacing="10">
+        <Label text="Выдать книгу:" style="-fx-font-weight: bold;"/>
+    </HBox>
+
+    <GridPane hgap="10" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints prefWidth="100"/>
+            <ColumnConstraints prefWidth="250"/>
+        </columnConstraints>
+
+        <!-- Книга -->
+        <Label text="Книга:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="bookComboBox" prefWidth="250" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <!-- Читатель -->
+        <Label text="Читатель:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="memberComboBox" prefWidth="250" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <!-- Срок -->
+        <Label text="Дней:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <HBox spacing="5" GridPane.rowIndex="2" GridPane.columnIndex="1">
+            <TextField fx:id="daysField" prefWidth="80"/>
+            <Button text="Обновить" onAction="#updateDueDate"/>
+        </HBox>
+
+        <!-- Дата возврата -->
+        <Label text="Вернуть до:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="dueDatePicker" prefWidth="250" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <!-- Кнопки управления выдачей -->
+    <HBox spacing="10">
+        <Button text="Выдать книгу" onAction="#borrowBook" style="-fx-background-color: #2196F3; -fx-text-fill: white;"/>
+        <Button text="Вернуть книгу" onAction="#returnBook" style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+        <Button text="Продлить" onAction="#renewLoan"/>
+    </HBox>
+
+    <!-- Таблица выдач -->
+    <TableView fx:id="loansTable" prefHeight="300">
+        <columns>
+            <TableColumn text="ID" prefWidth="50"/>
+            <TableColumn text="Книга" prefWidth="250"/>
+            <TableColumn text="Читатель" prefWidth="150"/>
+            <TableColumn text="Дата выдачи" prefWidth="100"/>
+            <TableColumn text="Вернуть до" prefWidth="100"/>
+            <TableColumn text="Статус" prefWidth="80"/>
+        </columns>
+    </TableView>
+
+</VBox>
